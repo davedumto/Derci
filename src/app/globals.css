@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff5f8;
+  --foreground: #4a3040;
+  --pink-100: #fff0f5;
+  --pink-200: #fce4ec;
+  --pink-300: #f8bbd0;
+  --pink-400: #f48fb1;
+  --pink-500: #ec407a;
+  --pink-600: #d81b60;
+  --rose-gold: #b76e79;
+  --blush: #de8a91;
+  --cream: #fff8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-quicksand);
+  --font-script: var(--font-dancing-script);
+  --font-serif: var(--font-cormorant);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff0f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f48fb1 0%, #ec407a 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ec407a 0%, #d81b60 100%);
+}
+
+/* Animated background elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Text glow effect */
+.text-glow {
+  text-shadow: 0 0 30px rgba(236, 64, 122, 0.3),
+               0 0 60px rgba(236, 64, 122, 0.2),
+               0 0 90px rgba(236, 64, 122, 0.1);
+}
+
+/* Selection styling */
+::selection {
+  background: #f48fb1;
+  color: white;
+}
+
+/* Heart decoration */
+.heart::before {
+  content: '♥';
+  color: #ec407a;
+}
